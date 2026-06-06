@@ -1,0 +1,388 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[10.5pt,compsoc]{CjC}
+
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage[noadjust]{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{xcolor,stfloats}
+\usepackage{cuted}
+\usepackage{captionhack}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{ragged2e}
+
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\raggedbottom
+\makeatletter
+\renewcommand{\fnum@figure}{图~\thefigure}
+\renewcommand{\fnum@table}{表~\thetable}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {2.2ex \@plus .2ex \@minus .1ex}%
+                                   {2.0ex \@plus.2ex}%
+                                   {\zihao{4-}\bfseries }}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {1.8ex \@plus .2ex \@minus .1ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\zihao{5}\bfseries}}
+\makeatother
+
+\setcounter{page}{1}
+\graphicspath{{figures/}}
+\renewcommand\figurename{图}
+\renewcommand\tablename{表}
+\newcommand{\upcite}[1]{\textsuperscript{\cite{#1}}}
+\makeatletter
+\renewcommand{\@biblabel}[1]{[#1]\hfill}
+\makeatother
+\setlength\parindent{2em}
+\headevenname{\mbox{\quad} \hfill  \mbox{\zihao{-5}{\songti  VLSI设计导论 } \hspace {60mm} \mbox{\songti  2026 年 }}}
+\headoddname{\songti  \hfill 拓扑约束多路划分算法设计与实验分析}
+
+\begin{document}
+\hyphenpenalty=50000
+\thispagestyle{plain}
+\thispagestyle{empty}
+\pagestyle{CjCheadings}
+
+\begin{table*}[!t]
+\vspace {-58mm}
+\centering
+\vspace{4mm}
+\heiti
+{\zihao{2} 拓扑约束多路划分算法设计与实验分析}
+
+\vskip 6mm
+
+{\zihao{3} \fangsong 田正灏\quad 23336222}
+
+\vskip 6mm
+{\centering
+\begin{tabular}{p{160mm}}
+\zihao{5-}{
+\setlength{\baselineskip}{18.8pt}\selectfont{
+\noindent\heiti 摘\quad 要\quad \songti
+多 FPGA 原型验证和大规模逻辑仿真需要将网表划分到多个物理设备上。普通多路划分只考虑割代价和规模均衡，容易得到割代价较低但违反设备拓扑连接关系的解；若简单把拓扑距离加入代价函数，又可能保留大量硬约束违规。针对这一问题，本文实现并比较了基础多路划分、固定节点约束、软拓扑约束、低违规均衡修复、多起点严格拓扑搜索以及 OpenMP 并行化等阶段。实验以 Generated case1--case8 与 MFS2 拓扑为主，最终主结果在全部 8 个数据集上达到固定违规为 0、拓扑违规为 0；相对前一步多路划分，割代价下降 68.89\%--74.41\%。并行化实验中，4 线程相对单线程取得 3.16 倍总体加速，且固定随机种子下结果保持一致。实验同时表明，严格满足拓扑硬约束会显著压缩可行解空间，当前主结果在若干数据上接近参考割代价，但分区均衡性弱于参考设置，不能把个别低于参考值的结果解释为严格优于参考方法。
+\par}}\\[2mm]
+
+\zihao{5-}{\noindent
+\heiti 关键词\quad \songti 拓扑约束；多路划分；超图划分；固定节点；多 FPGA；并行化
+}\\[3mm]
+\end{tabular}}
+
+\vskip 7mm
+
+\begin{center}
+\zihao{3}{\heiti Design and Experimental Analysis of Topology-Constrained Multi-Way Partitioning}\\
+\vspace {3mm}
+\zihao{5}{Tian Zhenghao\quad 23336222}
+\end{center}
+
+\begin{tabular}{p{160mm}}
+\zihao{5}{
+\setlength{\baselineskip}{19.4pt}\selectfont{
+{\bf Abstract}\quad
+Multi-FPGA prototyping requires assigning a large netlist to several physical devices. A partitioner that optimizes only cut cost may produce assignments that cannot be routed on the target topology, while a soft topology penalty may still leave hard violations. This work implements and evaluates a staged partitioning flow including baseline multi-way partitioning, fixed-node handling, soft topology optimization, balanced low-violation repair, multi-start strict topology search, and OpenMP parallelization. On Generated case1--case8 with MFS2, the final strict topology result obtains zero fixed-node violations and zero topology violations on all cases. Compared with the previous multi-way partitioning stage, the cut cost is reduced by 68.89\%--74.41\%. The parallel baseline partitioner obtains a 3.16$\times$ total speedup with four threads while keeping deterministic cut results. The experiments also show that hard topology feasibility and partition balance are in tension; therefore, the reference cut values should be interpreted together with topology violations and partition sizes.
+\par}}\\[2mm]
+\zihao{5}{\noindent{\bf Keywords}\quad topology constraint; multi-way partitioning; hypergraph partitioning; fixed vertex; multi-FPGA; parallelization}
+\end{tabular}
+\end{table*}
+
+\clearpage
+\linespread{1.18}\selectfont
+\zihao{5}
+
+\section{引言}
+
+\songti
+随着芯片规模上升，单个 FPGA 难以容纳完整设计，多 FPGA 原型验证成为大规模系统验证的重要手段。该场景中的网表划分并不只是普通的图划分问题。若两个元件位于同一线网，而它们被放置到拓扑图上不直接相连的 FPGA 节点，则割边即使数量较少，也可能无法满足实际互连约束。课程给出的 TopoPart 参考结果同样强调了拓扑驱动划分的重要性\textsuperscript{[1]}。
+
+从实验要求看，本课题需要在实验一划分算法的基础上逐层扩展。首先需要实现多路划分，使元件可以被分到 $K$ 个部分；其次需要处理固定节点，保证输入文件中已经指定 FPGA 位置的元件不被移动；进一步需要考虑拓扑约束，使线网跨分区时对应 FPGA 节点之间存在直接拓扑连接；最后还需要给出并行化实验，并在固定随机种子下保持稳定结果。因此，该实验的核心不是单次求出一个低 cut 值，而是在不同约束逐步加入后观察算法行为，并说明每一步优化相对未优化、前一步和参考结果的变化。
+
+本文采用分阶段实验路线。阶段一实现基础 $K$ 路局部搜索，形成未优化结果之后的第一条基线；阶段二保留固定节点约束；阶段三先将拓扑作为软代价加入，再构造低违规均衡对照，最后使用多 hub 严格拓扑搜索得到硬约束主结果；阶段四对基础划分中的候选移动收益计算进行 OpenMP 并行化。该路线可以清楚地区分三个问题：普通 cut 优化是否有效，软拓扑代价是否足以替代硬约束，以及严格硬约束会给均衡性和参考割代价带来怎样的影响。
+
+本文的主要工作包括以下三点。第一，实现了支持固定节点和拓扑检查的多路划分流程，并将拓扑违规作为独立指标统计。第二，设计了多 hub 起点的严格拓扑搜索，使 Generated + MFS2 主实验中全部 8 个数据集达到固定违规为 0、拓扑违规为 0。第三，对基础划分阶段进行并行化，在 Generated 全量数据上得到 3.16 倍总体加速，并保持单线程和多线程 cut 一致。
+
+\section{相关工作与问题定义}
+
+\subsection{相关工作}
+
+网表划分通常被建模为图划分或超图划分问题。经典超图划分以线网是否跨分区作为 cut 代价，适合描述电路网表中一个线网连接多个元件的情况。近年来，通用划分框架逐渐强调约束处理和工程可复现性。例如 OpenROAD 中的 TritonPart 将多类约束纳入通用划分流程\textsuperscript{[2]}；EasyPart 面向 FPGA 逻辑仿真提出更完整的超图划分框架\textsuperscript{[3]}；多层次超图划分继续通过粗化、初始划分和细化提高大规模问题求解质量\textsuperscript{[4]}；多 FPGA 场景下的分区与 TDM 分配也继续关注跨 FPGA 通信延迟\textsuperscript{[5]}。这些工作说明，单纯降低 cut 并不足以描述 FPGA 原型验证中的实际质量。
+
+与上述通用划分问题相比，本实验的特殊之处在于拓扑约束是硬约束。设目标拓扑图为 $T=(P,E_T)$，其中 $P$ 为 FPGA 节点集合，$E_T$ 为物理连接集合。若网表中一条线网包含元件集合 $e$，划分函数为 $x(v)\in P$，则对线网中任意两个元件 $u,v\in e$，若 $x(u)\neq x(v)$，需要满足 $(x(u),x(v))\in E_T$。该约束比只要求分区集合在拓扑图上连通更严格，也更接近课程材料中给出的示例。实验后期对 Titan23 超边进行复算时，也采用该直接邻接口径统计拓扑违规。
+
+\subsection{问题定义}
+
+输入包括网表 $G=(V,N)$、目标拓扑 $T=(P,E_T)$ 和固定节点集合 $F$。其中 $V$ 是元件集合，$N$ 是线网集合，$P$ 是可用 FPGA 节点集合。划分目标是构造函数
+\[
+x:V\rightarrow P
+\]
+使割代价尽可能小。本文采用常见的 cut-net 指标：
+\[
+\mathrm{cut}(x)=\sum_{e\in N} I(|\{x(v):v\in e\}|>1),
+\]
+其中 $I(\cdot)$ 为指示函数。固定约束要求对任意 $(v,p)\in F$，均有 $x(v)=p$。拓扑硬约束要求同一线网中出现的任意两个不同分区必须在目标拓扑中直接相邻。本文单独统计固定违规数和拓扑违规数；只有两者均为 0 时，结果才被视为满足硬约束。
+
+该定义也决定了实验对比方式。阶段一、阶段二没有加载拓扑文件，因此只与未优化结果和前一步结果比较，不与拓扑参考表作同参数比较；阶段三加载拓扑后，才与课程参考割代价放在同一张表中讨论。若某一行 cut 低于参考值，但拓扑违规不为 0 或分区规模明显不均衡，则该结果只能作为参考现象，不能作为严格优于参考方法的证据。
+
+\section{算法设计}
+
+\subsection{基础多路划分}
+
+整体实验流程如图\ref{fig:flow}所示。基础划分首先使用固定随机种子生成均衡初始解，然后进行多轮局部搜索。每一轮遍历自由节点，计算将节点移动到其他分区后的 cut 收益。若移动能够降低相关线网的 cut 代价，且不会破坏固定节点约束，则按固定顺序提交该移动。由于提交顺序固定，即使候选收益计算被并行化，不同线程数下也能保持确定性。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\columnwidth]{fig01_flow.png}
+\caption{实验流程与阶段对比关系}
+\label{fig:flow}
+\end{figure}
+
+基础多路划分的作用是形成可比较的第一阶段结果。它不读取拓扑文件，因此只适合衡量普通 cut 优化能力，不能与课程参考拓扑结果作同参数比较。实验中阶段一相对未优化结果均取得约 33\% 的 cut 下降，为后续阶段提供了前一步基线。
+
+\subsection{固定节点约束}
+
+Generated 和 Titan23 数据文件在边列表之后包含固定节点信息。读入数据时，固定节点被标记为不可移动，并记录目标分区编号。在初始化阶段，固定节点直接放入指定分区；在局部搜索阶段，候选移动若作用于固定节点则被跳过。固定违规数按
+\[
+\sum_{(v,p)\in F} I(x(v)\neq p)
+\]
+统计。阶段二实验结果显示，全部 Generated 数据的固定违规数为 0，说明固定约束在初始化和搜索过程中均被保留。
+
+\subsection{软拓扑代价与低违规修复}
+
+直接在普通局部搜索中加入拓扑距离，可以降低部分不合理跨分区连接，但不能保证硬约束。软拓扑阶段把线网涉及的分区集合映射到拓扑图上，并将拓扑距离变化计入移动评分。该方法的优势是实现简单、cut 优化能力较强；不足是仍可能保留大量拓扑违规。
+
+为观察均衡性和拓扑可行性之间的关系，进一步构造了低违规均衡对照。该版本从固定点多源传播生成初始分区，然后交替执行 min-conflicts、单点移动、冲突边局部修复和保守均衡。实验中，该方法相对软拓扑基线可将拓扑违规下降 93.96\%--97.24\%，但仍无法把违规数降到 0。因此，该结果只作为对照，不能作为最终硬约束结果。
+
+\subsection{多 hub 严格拓扑搜索}
+
+最终主结果采用多 hub 严格拓扑搜索。所谓 hub，是指在拓扑图中作为自由节点默认聚集位置的候选 FPGA 节点。不同 hub 会导致固定节点周围的可行区域、跨线网连接模式和 cut 代价明显不同，因此只使用单一起点容易陷入局部结构。实验使用前期搜索筛选出的 4 个 hub：4、5、8、27。
+
+对每个候选 hub，算法先构造满足固定节点的初始分配，再执行严格拓扑修复。修复过程中，若某条线网的分区集合存在直接邻接违规，则优先尝试把相关自由节点移动到不会增加违规的位置。随后进行合法 cut refinement：仅接受保持固定违规和拓扑违规不增加的移动，并以 cut 降低为主要目标。最后进行不变差轻量扩散，避免所有自由节点过度集中在单一 hub 附近。所有候选结果按固定违规数、拓扑违规数、cut 的字典序选择。该策略牺牲了一部分均衡性，但可以在主实验中得到拓扑违规为 0 的可行结果。
+
+\subsection{并行化实现}
+
+并行化针对基础划分算法，而不是整个严格拓扑搜索流程。每一轮局部搜索中，节点移动收益的计算互相独立，适合用 OpenMP 并行。实现中先并行计算每个节点的最佳候选移动，再回到固定节点顺序逐个提交可行移动。这样可以避免多线程同时修改分区规模和线网分布导致的不确定性。实验固定随机数种子，要求单线程和 4 线程 cut 一致；若不一致，则说明并行提交破坏了算法稳定性。
+
+\subsection{约束优先级与复杂度分析}
+
+在严格拓扑阶段，候选结果的选择顺序为固定违规数、拓扑违规数、cut。该顺序体现了约束优先级：固定节点和拓扑连接属于可行性条件，cut 属于可行解中的优化目标。如果先按 cut 排序，算法可能选择割代价较低但存在拓扑违规的结果，无法满足大作业中“划分结果不能违反拓扑约束”的要求。因此，多 hub 搜索并不是简单重复运行，而是在多个可行域入口中寻找满足硬约束后的较低 cut 解。
+
+复杂度方面，基础局部搜索每一轮需要访问自由节点及其关联线网，主要开销近似与节点度总和成正比。软拓扑和严格拓扑阶段还需要对线网涉及的分区集合进行拓扑合法性判断。Generated 数据主要由二端边构成，判断代价较低；Titan23 中存在多端超边，同一线网可能覆盖多个分区，直接邻接检查需要枚举分区对，因此拓扑违规统计和修复更困难。这也是 Titan23 + MFS1 补充实验仍存在大量违规的原因之一。
+
+\section{实验设置}
+
+\subsection{数据集与评价指标}
+
+主实验使用课程资料中的 Generated case1--case8 数据集和 MFS2 拓扑。MFS2 含 43 个拓扑节点，因此主实验取 $K=43$。补充实验使用 Titan23 数据集和 MFS1 拓扑，取 $K=8$。Titan23 规模更大，且存在多端超边，因此主要用于观察跨数据集行为，不作为最终硬约束主结论。
+
+评价指标包括 cut、固定违规数、拓扑违规数、运行时间和并行加速比。对参考割代价的比较采用
+\[
+\mathrm{gap}=\frac{\mathrm{cut}-\mathrm{ref}}{\mathrm{ref}}\times 100\%.
+\]
+当实验设置与参考表的隐含均衡设置不完全一致时，参考值只用于横向观察。特别地，如果某结果虽然 cut 低于参考值但分区严重不均衡，不能把它解释为严格优于参考方法。
+
+\subsection{阶段设计}
+
+实验按层层递进的方式组织。阶段一为基础多路划分，对比未优化结果和局部搜索结果。阶段二加入固定节点约束，检查固定违规是否为 0。阶段三分为三条结果线：软拓扑基线用于说明软代价不足，低违规均衡对照用于分析平衡性和拓扑约束的冲突，多 hub 严格拓扑搜索作为主结果。阶段四为并行化实验，对基础划分的候选收益计算进行并行。
+
+表\ref{tab:experiment_design} 给出各阶段实验目的和对应评价指标。该设计使得观察到的问题能够对应到后续方法：若基础划分降低 cut，说明局部搜索有效；若固定阶段固定违规为 0，说明固定节点在初始化和搜索中都被保留；若软拓扑仍有大量违规，说明软惩罚不足以代替硬约束；若低违规均衡仍不能降为 0，说明需要把拓扑违规作为首要选择条件；若并行化结果一致且耗时下降，说明并行收益计算没有破坏算法稳定性。
+
+\begin{table}[htbp]
+\centering
+\caption{分阶段实验设计}
+\label{tab:experiment_design}
+\small
+\begin{tabularx}{\columnwidth}{lXX}
+\toprule
+阶段 & 实验目的 & 主要指标\\
+\midrule
+阶段一 & 验证多路局部搜索 & cut改进\\
+阶段二 & 验证固定约束 & 固定违规数\\
+软拓扑 & 检查软代价效果 & cut、拓扑违规\\
+低违规均衡 & 分析均衡与违规冲突 & 违规下降率\\
+多hub严格搜索 & 得到硬约束主结果 & 固定违规、拓扑违规、cut\\
+并行化 & 验证运行效率改进 & 加速比、结果一致性\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{实验结果与分析}
+
+\subsection{主结果}
+
+表\ref{tab:main_result} 给出 Generated + MFS2 的最终主结果。全部数据集固定违规和拓扑违规均为 0。相对前一步多路划分，cut 下降 68.89\%--74.41\%，说明严格拓扑搜索并非只把节点集中到 hub 上，而是在满足硬约束的同时仍进行了有效 cut 优化。
+
+\begin{table*}[htbp]
+\centering
+\caption{Generated + MFS2 多 hub 严格拓扑搜索结果}
+\label{tab:main_result}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+测试集 & 前一步cut & 当前cut & 参考cut & 前一步提升 & 参考差距 & 拓扑违规 & 固定违规 & 最大/最小分区\\
+\midrule
+case1 & 487749 & 151732 & 149065 & 68.89\% & 1.79\% & 0 & 0 & 226449/1\\
+case2 & 650581 & 202277 & 162611 & 68.91\% & 24.39\% & 0 & 0 & 302018/1\\
+case3 & 814612 & 209778 & 139118 & 74.25\% & 50.79\% & 0 & 0 & 394790/2\\
+case4 & 976527 & 251302 & 350546 & 74.27\% & -28.31\% & 0 & 0 & 473802/5\\
+case5 & 1138085 & 293161 & 177704 & 74.24\% & 64.97\% & 0 & 0 & 552824/4\\
+case6 & 1301716 & 333052 & 149259 & 74.41\% & 123.14\% & 0 & 0 & 631975/1\\
+case7 & 1463776 & 375099 & 304398 & 74.37\% & 23.23\% & 0 & 0 & 711019/1\\
+case8 & 1626721 & 416825 & 270777 & 74.38\% & 53.94\% & 0 & 0 & 789991/1\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+从参考差距看，case1 与参考值相差 1.79\%，case2 和 case7 相差约 20\% 量级；case3、case5、case6、case8 差距较大。case4 的 cut 低于参考值，但最大分区为 473802、最小分区为 5，明显不均衡，因此不能写成优于参考方法。该现象说明硬拓扑可行性、cut 和均衡性之间存在明显冲突。当前主结果优先保证硬约束满足，因此更适合作为“拓扑可行解”的主结论。
+
+图\ref{fig:ref_gap}进一步显示，不同 case 的参考差距并不均匀。差距较大的数据通常对应更集中的分区规模，说明在当前实现中，严格拓扑可行性优先级高于均衡优化。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\columnwidth]{fig02_reference_gap.png}
+\caption{主结果相对参考割代价的差距}
+\label{fig:ref_gap}
+\end{figure}
+
+从理论上看，该结果与约束优先级一致。多 hub 严格搜索首先排除固定违规和拓扑违规，随后才比较 cut，因此算法会倾向于把大量自由节点放入同一个拓扑邻域，以避免跨越非相邻 FPGA 节点。该策略能够保证硬约束，却削弱分区均衡性。参考割代价对应的成熟方法通常包含更完整的粗化、平衡控制和细化过程，因此在若干 case 上能得到更均衡的低 cut 结果。本文结果与参考值的差距主要来自这一算法层面的差异，而不是实验统计口径错误。
+
+\subsection{阶段对比}
+
+表\ref{tab:stage_compare} 总结了阶段三几条结果线。软拓扑基线的 cut 较低，但拓扑违规很多；均衡低违规对照显著降低违规，但仍不是 0；多 hub 严格拓扑搜索将违规降为 0，并进一步降低 cut，但代价是分区规模明显集中。
+
+\begin{table}[htbp]
+\centering
+\caption{阶段三结果线对比}
+\label{tab:stage_compare}
+\small
+\begin{tabularx}{\columnwidth}{lXrX}
+\toprule
+结果线 & 主要作用 & 拓扑违规 & 结论定位\\
+\midrule
+软拓扑基线 & 拓扑作为代价 & 15841--53795 & 对照\\
+均衡低违规 & 保留较好规模 & 438--2666 & 对照\\
+多 hub 严格搜索 & 满足硬约束 & 0 & 主结果\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+低违规均衡对照的意义在于说明“更均衡”和“零拓扑违规”并不容易同时达到。例如 case1 的拓扑违规从 15841 降到 438，下降 97.24\%；case8 从 53795 降到 2415，下降 95.51\%。这些结果已经显示修复策略有效，但仍不能满足硬约束。多 hub 严格搜索进一步把违规降为 0，说明在当前实现中，必须把硬约束作为首要筛选条件，而不能只依赖软惩罚。
+
+\subsection{并行化结果}
+
+表\ref{tab:parallel} 给出阶段四并行化结果。基础多路划分在 4 线程下总耗时从 189.0305 s 降至 59.8368 s，总体加速比为 3.16 倍。各数据集的加速比在 3.09--3.20 倍之间，单线程和多线程 cut 均一致。
+
+\begin{table}[htbp]
+\centering
+\caption{基础划分算法并行化结果}
+\label{tab:parallel}
+\begin{tabular}{lrrr}
+\toprule
+指标 & 单线程 & 4线程 & 结果\\
+\midrule
+总耗时(s) & 189.0305 & 59.8368 & 降低68.35\%\\
+总体加速比 & 1.00 & 3.16 & 结果一致\\
+case范围 & -- & -- & 3.09--3.20倍\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+该加速比只对应基础划分阶段。完整大实验还包含严格拓扑修复和多 hub 外层搜索，不能直接把 3.16 倍解释为全流程加速比。这样写的原因是并行化要求针对实验一划分算法，且稳定性要求固定随机种子下输出一致；当前实现满足这一要求。
+
+图\ref{fig:speedup}显示，各数据集加速比均接近总体加速比，说明候选移动收益计算在不同规模数据上具有较稳定的并行收益。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\columnwidth]{fig03_parallel_speedup.png}
+\caption{Generated 数据集上的 4 线程加速比}
+\label{fig:speedup}
+\end{figure}
+
+并行化结果与理论预期一致。候选移动收益计算阶段只读当前分区状态，并把每个节点的最佳候选写入独立位置，因此可以并行执行；移动提交阶段会修改分区规模和线网分布，若并行提交容易造成数据竞争和结果不稳定，因此保留串行顺序。该设计牺牲了一部分理论加速上限，但换取了固定随机种子下的确定性，符合实验要求中对算法稳定性的要求。
+
+\subsection{Titan23 + MFS1 补充实验}
+
+补充实验对本地存在的 22 个 Titan23 数据项全部输出结果。由于 Titan23 存在超边，拓扑违规按同一线网内任意两个已出现分区是否直接相邻统计。表\ref{tab:titan_sample} 列出部分数据。可以看到，若只看 cut，部分行低于参考割代价；但这些行仍有拓扑违规，因此不能作为硬约束主结论。
+
+\begin{table}[htbp]
+\centering
+\caption{Titan23 + MFS1 补充结果示例}
+\label{tab:titan_sample}
+\small
+\begin{tabular}{lrrr}
+\toprule
+测试集 & MFS1 cut & 参考cut & 拓扑违规\\
+\midrule
+sparcT1\_core & 25695 & 54841 & 4760\\
+LU230 & 173871 & 134877 & 11038\\
+director & 401644 & 113493 & 38590\\
+bitcoin\_miner & 608890 & 413566 & 55623\\
+mes\_noc & 249658 & 297140 & 120975\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+该组实验的价值在于检验代码能否处理更大规模数据，并暴露超边场景下硬拓扑约束更难满足的问题。与 Generated 数据的 2-pin 边不同，Titan23 的一个超边可能同时覆盖多个分区；若要求任意两个分区直接相邻，则可行空间大幅缩小。当前算法在 Titan23 上没有达到硬约束，因此论文结论应以 Generated + MFS2 为主，Titan23 只作为补充观察。
+
+\subsection{结果核查}
+
+为避免把脚本输出错误写入论文，实验结束后按原始网表和分区文件重新计算了 cut、固定违规和拓扑违规。Generated + MFS2 的阶段一、阶段二、软拓扑、低违规均衡、多 hub 严格拓扑搜索和并行化结果均与报告文件一致。Titan23 + MFS1 的 22 个本地数据项也全部按分区文件复算，其中 cut、固定违规和直接邻接口径下的拓扑违规均与补充报告一致。该核查保证了表中百分比和结论均来自可复现结果。
+
+\section{讨论}
+
+实验结果显示，拓扑约束划分的难点不只是降低 cut，而是同时处理硬约束、固定节点和均衡性。软拓扑方法能够把拓扑信息引入评分，但仍会留下大量违规；低违规均衡修复可以显著下降违规，但不保证完全可行；多 hub 严格搜索能够保证主实验硬约束为 0，但分区规模会向少数 hub 集中。该现象与多 FPGA 拓扑本身有关：当固定节点分布和线网连接要求把大量节点限制在某个拓扑邻域内时，均衡移动会更容易产生新的违规。
+
+因此，参考割代价需要谨慎解释。课程参考表来自更成熟的多层次拓扑划分框架，其均衡控制、粗化和细化策略更完整。本文实现的方案能完成课程要求中的多路划分、固定约束、拓扑约束和并行化，但在均衡硬约束与 cut 同时优化方面仍有差距。若继续改进，可以从两方面入手：一是加入真正的多层次粗化，把强连接元件簇作为迁移单位，减少单点移动导致的局部震荡；二是在严格拓扑可行域内引入容量下界和上界，使合法移动同时考虑 cut、违规和分区规模。
+
+从实验过程看，直接把拓扑约束写成软惩罚项并不足够。原因在于 cut 改善和违规减少并不是同一个方向的局部目标：某些移动可以减少跨分区线网数量，却把少量关键线网连接到不相邻的拓扑节点；也有一些移动可以消除违规，但会暂时增加 cut。若评分函数只把二者线性加权，权重较小时无法压住硬违规，权重较大时又容易使搜索提前停在割代价较高的位置。因此，最终采用固定违规、拓扑违规、cut 的字典序比较，而不是单一加权目标。该处理方式虽然简单，但更符合课程要求中“划分结果不能违反拓扑约束”的验收口径。
+
+并行化部分也需要和结果质量分开讨论。收益计算阶段适合并行，是因为它只读取当前划分状态并产生候选移动；真正改变划分状态的提交阶段仍保持固定顺序。这样做没有追求最大线程利用率，而是优先保证固定随机种子下单线程和多线程输出一致。对于本实验而言，稳定性比极限加速更重要，因为若并行版本每次运行产生不同 cut 或不同违规数，后续阶段对比就会失去可复现性。
+
+从参数设置看，主实验选择 Generated + MFS2 作为最终结论依据，是因为该数据集由课程资料明确给出了对应拓扑和参考割代价，且边主要为二端边，便于直接按照“同一线网两端所在拓扑节点必须相邻”的口径检查硬约束。Titan23 + MFS1 的补充实验规模更大，也更接近复杂网表，但其中存在大量多端超边；如果仍按任意两个出现分区都必须直接相邻统计，则合法分区集合会急剧收缩。该差异说明，补充实验更适合用来观察算法鲁棒性，而不应与 Generated 主实验混合成同一个验收口径。
+
+从结果解释看，当前实现已经完成了递进要求中的关键闭环：未优化结果提供起点，基础多路划分证明 cut 可以被局部搜索降低，固定节点阶段证明约束不会在搜索中被破坏，软拓扑和低违规均衡阶段说明“惩罚项”和“均衡修复”都不足以保证硬约束，多 hub 严格搜索最终给出拓扑违规为 0 的主结果，并行化阶段则证明基础划分的候选收益计算可以加速且保持稳定。因此，论文中没有把所有阶段简单合并成一个最终数值，而是保留了每一步相对未优化、前一步和参考结果的对比。这样写可以更清楚地说明各阶段分别解决了什么问题，也能避免把不同参数下的参考割代价误写成严格同条件最优解。
+
+复现实验时还需要注意两个细节。第一，所有阶段都使用固定随机种子，目的是让同一数据集在重复运行时得到一致输出；如果随机种子不固定，局部搜索的初始均衡分配和候选移动顺序都会变化，阶段之间的百分比对比就不稳定。第二，结果文件中的 cut、固定违规和拓扑违规没有直接采用程序运行时的临时统计，而是在实验结束后用分区结果重新扫描原始网表复算。这样可以避免局部搜索过程中的中间计数误差进入论文表格。
+
+此外，主实验结果虽然满足硬拓扑约束，但不能简单理解为已经达到 TopoPart 一类成熟框架的整体质量。成熟框架通常先在粗化图上得到较稳定的全局结构，再在还原过程中逐层细化，因此更容易同时照顾 cut 和均衡性。本文实现更偏向课程实验中的递进验证：先保证固定约束和拓扑约束绝对满足，再在可行域内降低 cut。该选择使实验结论更清楚，但也带来分区规模集中这一副作用。后续若继续扩展，可以把固定节点周围的连通子图作为初始区域，把高频共同出现在线网中的元件成簇迁移，并在每次合法移动时同时检查容量上下界。这样可以在不破坏硬约束的前提下逐步改善均衡性。
+
+并行化方面，当前 4 线程加速比已经能说明候选收益计算存在可利用的并行性，但加速幅度仍受串行提交阶段限制。若进一步优化，可以把节点按互不共享线网的集合分批提交，或者在每轮搜索中先选择一组冲突较小的候选移动，再统一更新分区状态。不过这类方法需要额外的冲突检测，否则容易破坏固定随机种子下结果一致的要求。因此，本文保留较保守的并行策略，是为了让效率改进和稳定性验收同时成立。
+
+\section{结论}
+
+本文完成了拓扑约束多路划分实验，并按照递进要求给出阶段结果。基础多路划分相对未优化结果取得约 33\% cut 改进；固定约束阶段在全部 Generated 数据上固定违规为 0；软拓扑和低违规均衡对照说明软代价不足以替代硬约束；多 hub 严格拓扑搜索在 Generated case1--case8 + MFS2 上实现固定违规为 0、拓扑违规为 0，并相对前一步多路划分降低 cut 68.89\%--74.41\%；并行化阶段在 4 线程下取得 3.16 倍总体加速，且结果保持一致。
+
+实验也暴露出当前方法的局限：为了保证拓扑硬约束，主结果分区均衡性不足；Titan23 + MFS1 补充实验仍存在拓扑违规。因此，本文结论限定在 Generated + MFS2 主实验范围内，即当前方法能够得到固定约束和拓扑约束均满足的可行结果，并通过阶段对比说明硬约束、cut 和均衡性之间的取舍。后续若继续提高结果质量，需要在严格拓扑可行域内加入更系统的容量控制和多层次成簇迁移。
+
+\vspace {4mm}
+\centerline{\zihao{5}\heiti 参~考~文~献}
+
+{\zihao{6}\setlength{\baselineskip}{9.2pt}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\leftskip}{0pt}
+\setlength{\rightskip}{0pt plus 1fil}
+\setlength{\spaceskip}{0.33em plus 0.08em minus 0.04em}
+\vspace{1.2mm}
+\noindent [1]\quad Zheng D, Zang X, Wong M D F. TopoPart: A multi-level topology-driven partitioning framework for multi-FPGA systems. Proc. IEEE/ACM ICCAD, 2021: 1--8. DOI: 10.1109/ICCAD51958.2021.9643481.\par
+\noindent [2]\quad Bustany I, Gasparyan G, Kahng A B, Koutis I, Pramanik B, Wang Z. An open-source constraints-driven general partitioning multi-tool for VLSI physical design. Proc. IEEE/ACM ICCAD, 2023: 1--9. DOI: 10.1109/ICCAD57390.2023.10323975.\par
+\noindent [3]\quad Tong S, Li H, Xu J, Pei C, Yu W, Liu S, Shen J. EasyPart: An effective and comprehensive hypergraph partitioner for FPGA-based emulation. Proc. IEEE/ACM ICCAD, 2024: 1--9. DOI: 10.1145/3676536.3676680.\par
+\noindent [4]\quad Gottesburen L, Hamann M, Schlag S, Wagner D. Advanced flow-based multilevel hypergraph partitioning. Proc. SEA, 2020: 11:1--11:15. DOI: 10.4230/LIPIcs.SEA.2020.11.\par
+\noindent [5]\quad Zheng D, Young E F Y. Integrated circuit partitioning and TDM assignment optimization for multi-FPGA systems. Proc. ASP-DAC, 2023: 522--528. DOI: 10.1145/3566097.3567897.
+}
+
+\end{document}

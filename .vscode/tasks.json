@@ -1,0 +1,28 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-g",
+                "-o",
+                "main.exe",
+                "main.cpp",
+                "solution.cpp",
+                "Graph.cpp",
+                "Net.cpp",
+                "Node.cpp",
+                "evaluate.cpp"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/lab1"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
